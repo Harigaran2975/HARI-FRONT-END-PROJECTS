@@ -1,0 +1,129 @@
+:root {
+  --bg-color: #0f0f0f;
+  --btn-color: #111;
+  --text-color: #0ff;
+  --highlight: #0ff;
+  --input-bg: #000;
+  --input-text: #0ff;
+  --shadow-color: 0 0 15px #0ff;
+}
+
+body.light {
+  --bg-color: #ffffff;
+  --btn-color: #e0e0e0;
+  --text-color: #000;
+  --highlight: #ff00ff;
+  --input-bg: #f0f0f0;
+  --input-text: #000;
+  --shadow-color: 0 0 10px #ff00ff;
+}
+
+body {
+  transition: all 0.5s ease-in-out;
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 20px;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 14px;
+}
+
+.calculator {
+  background: var(--bg-color);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: var(--shadow-color);
+  width: 360px;
+  transition: all 0.5s ease;
+}
+
+#display {
+  width: 100%;
+  height: 60px;
+  font-size: 24px;
+  padding: 10px;
+  margin-bottom: 15px;
+  background: var(--input-bg);
+  color: var(--input-text);
+  border: none;
+  border-radius: 10px;
+  text-align: right;
+  box-shadow: inset var(--shadow-color);
+  transition: all 0.4s ease;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+button {
+  height: 60px;
+  font-size: 18px;
+  background: var(--btn-color);
+  color: var(--text-color);
+  border: none;
+  border-radius: 12px;
+  box-shadow: var(--shadow-color);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px var(--highlight);
+  background: var(--highlight);
+  color: black;
+}
+
+/* Animation on button press */
+button.pressed {
+  animation: bounce 0.3s ease;
+  transform: scale(1.15);
+  background-color: var(--highlight) !important;
+  color: black !important;
+}
+
+@keyframes bounce {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.history {
+  margin-top: 30px;
+  width: 360px;
+  background: var(--bg-color);
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: var(--shadow-color);
+  transition: all 0.3s ease;
+}
+
+.history h3 {
+  margin-top: 0;
+  font-size: 18px;
+}
+
+.history ul {
+  list-style: none;
+  padding: 0;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.history li {
+  border-bottom: 1px solid var(--highlight);
+  padding: 5px;
+  font-size: 14px;
+}

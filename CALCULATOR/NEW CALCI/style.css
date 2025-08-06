@@ -1,0 +1,109 @@
+:root {
+  --bg-color: #222;
+  --btn-color: #333;
+  --text-color: #fff;
+  --highlight: cyan;
+  --input-bg: #111;
+  --input-text: #0f0;
+}
+
+body.light {
+  --bg-color: #f4f4f4;
+  --btn-color: #ddd;
+  --text-color: #000;
+  --highlight: #444;
+  --input-bg: #fff;
+  --input-text: #000;
+}
+
+body {
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 14px;
+}
+
+.calculator {
+  background: var(--bg-color);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+  width: 350px;
+}
+
+#display {
+  width: 100%;
+  height: 60px;
+  font-size: 24px;
+  padding: 10px;
+  margin-bottom: 15px;
+  background: var(--input-bg);
+  color: var(--input-text);
+  border: none;
+  border-radius: 10px;
+  text-align: right;
+  box-shadow: inset 0 0 10px var(--highlight);
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+button {
+  height: 60px;
+  font-size: 18px;
+  background: var(--btn-color);
+  color: var(--text-color);
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--highlight);
+  transform: scale(1.05);
+  color: white;
+}
+
+.history {
+  margin-top: 30px;
+  width: 350px;
+  background: var(--bg-color);
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,255,255,0.1);
+}
+
+.history h3 {
+  margin-top: 0;
+  font-size: 18px;
+}
+
+.history ul {
+  list-style: none;
+  padding: 0;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.history li {
+  border-bottom: 1px solid #555;
+  padding: 5px;
+  font-size: 14px;
+}
